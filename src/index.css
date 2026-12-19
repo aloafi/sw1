@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Baloo Bhaijaan 2", "IBM Plex Sans Arabic", sans-serif;
+  --color-ink: #1f2a44;
+  --color-muted: #6b7393;
+  --color-brand: #6d5dfc;
+  --color-brand-soft: #ecebff;
+  --color-leader: #4fb6f5;
+  --color-leader-soft: #e3f4fe;
+  --color-follower: #34c995;
+  --color-follower-soft: #dff8ee;
+  --color-warn: #ffb03a;
+  --color-warn-soft: #fff3df;
+  --color-danger: #f2545b;
+  --color-danger-soft: #ffe5e6;
+  --color-ok: #22b573;
+  --color-ok-soft: #dcf7ea;
+  --color-r1: #3f6aa6;
+  --color-r2: #3f8f7a;
+  --color-r3: #c06d38;
+  --color-r4: #7a52a8;
+  --color-r5: #b2474a;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-[#f4f5fb] text-ink antialiased;
+  background-image:
+    radial-gradient(circle at 100% 0%, #e9e6ff 0, transparent 40%),
+    radial-gradient(circle at 0% 100%, #dff6f0 0, transparent 40%);
+  background-attachment: fixed;
+}
+.font-display { font-family: var(--font-display); }
+
+@utility card { @apply bg-white rounded-3xl border border-[#e6e8f2] shadow-[0_6px_24px_-12px_rgba(31,42,68,.18)]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 font-bold text-sm transition active:scale-[.97] disabled:opacity-40 disabled:pointer-events-none cursor-pointer select-none; }
+@utility btn-primary { @apply btn bg-brand text-white shadow-[0_4px_0_#4b3ed1] hover:brightness-110; }
+@utility btn-ghost { @apply btn bg-white text-ink border-2 border-[#e1e4f0] hover:border-brand hover:text-brand; }
+@utility btn-soft { @apply btn bg-brand-soft text-brand hover:bg-[#dedbff]; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold; }
+@utility en { @apply font-sans text-[0.7em] font-semibold text-muted tracking-wide; direction: ltr; unicode-bidi: isolate; }
+@utility input { @apply w-full rounded-2xl border-2 border-[#e1e4f0] bg-white px-3 py-2 font-semibold outline-none focus:border-brand transition; }
+
+.ltr { direction: ltr; unicode-bidi: isolate; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #d4d7e6; border-radius: 8px; }
+
+/* let grid children shrink so inner scroll areas work on mobile */
+.grid > * { min-width: 0; }
